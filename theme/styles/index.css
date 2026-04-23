@@ -1,0 +1,148 @@
+@import '@fontsource/montserrat/400.css';
+@import '@fontsource/montserrat/600.css';
+@import '@fontsource/montserrat/700.css';
+@import '@fontsource/montserrat/800.css';
+@import '@fontsource/roboto/400.css';
+@import '@fontsource/roboto/500.css';
+
+/* ─── Brand tokens (light) ──────────────────────────────────────── */
+:root {
+  --bull-red:          var(--slidev-theme-primary,   #ff5539);
+  --bull-navy:         var(--slidev-theme-secondary, #002870);
+  --bull-pink-light:   #ffe4df;
+  --bull-gray-light:   #ececed;
+  --bull-yellow:       #ffb600;
+  --bull-blue:         #1c38f5;
+  --bull-dark:         #2d2d2d;
+  --bull-gray-mid:     #7f7f7f;
+
+  /* light surfaces */
+  --bull-bg:           #ffffff;
+  --bull-surface:      #fafafa;
+  --bull-text:         #2d2d2d;
+  --bull-text-muted:   #7f7f7f;
+  --bull-border:       #ececed;
+  --bull-heading:      #002870;
+  --bull-code-bg:      #f1f5f9;
+  --bull-code-text:    #002870;
+  --bull-table-even:   #fef8f7;
+  --bull-blockquote-bg:#fef8f7;
+}
+
+/* ─── Dark mode overrides ───────────────────────────────────────── */
+html.dark {
+  --bull-bg:           #0f172a;
+  --bull-surface:      #1e293b;
+  --bull-text:         #e2e8f0;
+  --bull-text-muted:   #94a3b8;
+  --bull-border:       #334155;
+  --bull-heading:      #f1f5f9;
+  --bull-code-bg:      #1e293b;
+  --bull-code-text:    #93c5fd;
+  --bull-table-even:   #1e293b;
+  --bull-blockquote-bg:#1e293b;
+}
+
+/* ─── Global base ───────────────────────────────────────────────── */
+.slidev-layout {
+  font-family: 'Roboto', Calibri, Arial, sans-serif;
+  color: var(--bull-text);
+  background-color: var(--bull-bg);
+}
+
+/* ─── Shared table ──────────────────────────────────────────────── */
+.slidev-layout table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+.slidev-layout th {
+  background-color: var(--bull-navy);
+  color: #fff;
+  padding: 0.45rem 0.75rem;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  text-align: left;
+}
+html.dark .slidev-layout th {
+  background-color: #1e3a5f;
+}
+.slidev-layout td {
+  padding: 0.38rem 0.75rem;
+  border-bottom: 1px solid var(--bull-border);
+}
+.slidev-layout tr:nth-child(even) td {
+  background-color: var(--bull-table-even);
+}
+
+/* ─── Shared code ───────────────────────────────────────────────── */
+.slidev-layout pre {
+  background: #1e1e2e !important;
+  border-left: 3px solid var(--bull-red);
+  border-radius: 4px;
+  font-size: 0.76rem;
+  overflow-x: auto;
+}
+.slidev-layout :not(pre) > code {
+  background: var(--bull-code-bg);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  font-size: 0.85em;
+  color: var(--bull-code-text);
+}
+
+/* ─── Shared blockquote ─────────────────────────────────────────── */
+.slidev-layout blockquote {
+  border-left: 3px solid var(--bull-red);
+  padding: 0.3rem 0.8rem;
+  margin: 0.5rem 0;
+  color: var(--bull-text-muted);
+  font-style: italic;
+  background: var(--bull-blockquote-bg);
+}
+
+/* ─── Strong accent ─────────────────────────────────────────────── */
+.slidev-layout strong {
+  color: var(--bull-red);
+  font-weight: 600;
+}
+
+/* ─── List markers ──────────────────────────────────────────────── */
+.slidev-layout ul li::marker {
+  color: var(--bull-red);
+}
+.slidev-layout ol li::marker {
+  color: var(--bull-navy);
+  font-weight: 600;
+}
+html.dark .slidev-layout ol li::marker {
+  color: var(--bull-red);
+}
+
+/* ─── Click animations (v-click / v-clicks) ─────────────────────── */
+.slidev-vclick-target {
+  transition: opacity 200ms ease;
+}
+.slidev-vclick-hidden {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+.slidev-vclick-prior {
+  opacity: 0.35;
+}
+
+/* ─── Mermaid diagrams in dark mode ─────────────────────────────── */
+html.dark .mermaid svg {
+  filter: invert(0.85) hue-rotate(180deg);
+}
+
+/* ─── Ensure no background bleed on full-bg layouts ────────────── */
+.slidev-slide,
+.slidev-page {
+  background: transparent !important;
+}
+
+/* ─── Hide Slidev Goto dialog (triggered by G key) ──────────────── */
+#slidev-goto-dialog {
+  display: none !important;
+}

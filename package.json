@@ -1,0 +1,15 @@
+{
+  "name": "bull-slides",
+  "private": true,
+  "scripts": {
+    "dev":          "slidev slides.md --port 3030",
+    "build":        "slidev build slides.md --base /",
+    "export:pdf":   "slidev export slides.md --format pdf --output output/slides.pdf --dark",
+    "export:pptx":  "bash scripts/export.sh"
+  },
+  "dependencies": {
+    "@slidev/cli": "latest",
+    "@fontsource/montserrat": "^5.0.0",
+    "@fontsource/roboto": "^5.0.0"
+  }
+}

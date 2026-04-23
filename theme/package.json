@@ -1,0 +1,15 @@
+{
+  "name": "slidev-theme-bull",
+  "version": "0.1.0",
+  "description": "Slidev theme — Bull SAS / Eviden corporate template",
+  "keywords": ["slidev-theme"],
+  "main": "",
+  "files": ["layouts", "styles", "components", "global-bottom.vue"],
+  "slidev": {
+    "colorSchema": "auto",
+    "defaults": {
+      "transition": "slide-left | slide-right",
+      "layout": "default"
+    }
+  }
+}

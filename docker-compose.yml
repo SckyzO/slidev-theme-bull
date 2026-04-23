@@ -1,0 +1,60 @@
+services:
+
+  # ─── DEV ────────────────────────────────────────────────────────
+  # Premier démarrage : npm install tourne dans le container et écrit
+  # package-lock.json dans le workspace monté (= host).
+  # Démarrages suivants : npm install est quasi instantané (rien changé).
+  # → http://localhost:3031
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3031:3030"
+    volumes:
+      - .:/workspace
+      - node_modules_dev:/workspace/node_modules
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
+    command: >
+      sh -c "npm install && npx slidev ${SLIDES_FILE:-slides.md} --port 3030 --remote"
+    restart: unless-stopped
+
+  # ─── UPDATE DEPS ────────────────────────────────────────────────
+  # Met à jour @slidev/cli (ou tout) et régénère package-lock.json.
+  # Usage : docker compose run --rm update-deps
+  # Puis relancer dev pour prendre en compte la nouvelle version.
+  update-deps:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - .:/workspace
+      - node_modules_dev:/workspace/node_modules
+    command: npm update
+    profiles:
+      - update
+
+  # ─── EXPORT ─────────────────────────────────────────────────────
+  # Génère PDF + PPTX dans ./output/
+  # Usage : docker compose run --rm export
+  # Avec un fichier custom :
+  #   SLIDES_FILE=training_monitoring_fr.md docker compose run --rm export
+  export:
+    build:
+      context: .
+      dockerfile: Dockerfile.export
+    volumes:
+      - .:/workspace
+      - node_modules_export:/workspace/node_modules
+      - ./output:/workspace/output
+    environment:
+      SLIDES_FILE: ${SLIDES_FILE:-slides.md}
+    command: >
+      sh -c "npm install && npx playwright install chromium && bash scripts/export.sh"
+    profiles:
+      - export
+
+volumes:
+  node_modules_dev:
+  node_modules_export:
