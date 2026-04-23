@@ -16,7 +16,7 @@ Aucun Node.js requis sur votre machine.
 ## Démarrage rapide
 
 ```bash
-make dev
+make
 ```
 
 Ouvrez [http://localhost:3031](http://localhost:3031) dans votre navigateur.
@@ -94,13 +94,15 @@ SLIDES_FILE=ma-presentation.md make export
 ## Commandes
 
 ```bash
-make dev        # Démarre le serveur sur http://localhost:3031
-make export     # Exporte PDF + PPTX dans ./output/
-make build      # Build la SPA statique
-make update     # Met à jour les dépendances npm (régénère package-lock.json)
-make stop       # Arrête les containers
-make clean      # Arrête les containers + supprime le volume node_modules
-make logs       # Affiche les logs du container
+make              # Démarre la présentation sur http://localhost:3030
+make up-dark      # Force le mode sombre
+make up-light     # Force le mode clair
+make export       # Exporte PDF + PPTX dans ./output/
+make build        # Build la SPA statique
+make update       # Met à jour les dépendances npm (régénère package-lock.json)
+make down         # Arrête les containers
+make clean        # Arrête les containers + supprime le volume node_modules
+make logs         # Affiche les logs du container
 ```
 
 ---

@@ -1,6 +1,12 @@
 {
   "name": "bull-slides",
   "private": true,
+  "license": "AGPL-3.0-only",
+  "author": {
+    "name": "Thomas Bourcey",
+    "email": "thomas.bourcey@bull.com",
+    "url": "https://github.com/SckyzO"
+  },
   "scripts": {
     "dev":          "slidev slides.md --port 3030",
     "build":        "slidev build slides.md --base /",

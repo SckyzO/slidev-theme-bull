@@ -1,6 +1,6 @@
 ---
-theme: ./theme
-title: Titre de la présentation
+theme: ./bull
+title: L'Art de la Présentation — Une Saga Épique
 class: text-left
 transition: slide-left | slide-right
 wakeLock: true
@@ -20,196 +20,205 @@ htmlAttrs:
   lang: fr
 ---
 
-# Titre de la présentation
-## Sous-titre ou description de la session
+# L'Art de la Présentation
+## Une saga épique en trois parties
 
-Prénom Nom · Équipe · Mois Année
+Bull Delivery Team · Loin, très loin dans la galaxie
 
-<!-- Notes : slide d'ouverture. Présenter le contexte, les participants, la durée. -->
+<!-- Notes : "Il y a bien longtemps, dans une salle de réunion très lointaine..." -->
 
 ---
 layout: section
 ---
 
-# Partie 1
-## Titre de la première section
+# Partie I
+## L'Empire des slides
 
-<!-- Annoncer la première partie. Laisser 2-3 secondes. -->
-
----
-layout: default
----
-
-# Slide de contenu standard
-
-Lorem ipsum dolor sit amet, **élément mis en valeur** et texte courant en Roboto.
-
-- **Point A** : description concise de l'élément
-- Point B : avec du `code inline` bien lisible
-- Point C : troisième élément de la liste
-
-> Un blockquote pour mettre en valeur un point clé ou une citation importante.
-
-<!-- Insister sur le point B. -->
+<!-- La Force est avec nous. -->
 
 ---
 layout: default
 ---
 
-# Tableau de données
+# Une galaxie de fonctionnalités
 
-| Composant | Rôle | Accès |
-|---|---|---|
-| Service A | Description fonctionnelle | `/api/v1/resource` |
-| Service B | Description fonctionnelle | `/api/v2/other` |
-| Service C | Description fonctionnelle | `/health` |
-| Service D | Description fonctionnelle | `/metrics` |
+La Force du thème Bull est **puissante et équilibrée**, comme Anakin Skywalker avant le côté obscur.
 
-<!-- Demander si les participants connaissent déjà la différence entre A et B avant d'expliquer. -->
+- **Côté lumineux** : layouts propres, typographie lisible, dark mode élégant
+- **Côté obscur** : `code inline` bien visible, tableaux précis
+- **L'Équilibre** : un thème qui fonctionne en démo comme en production
+
+> *"Fais-le. Ou ne le fais pas. Il n'y a pas d'essai."*  — Yoda
+
+<!-- Insister sur le point 2 — les Padawans oublient toujours le code inline. -->
 
 ---
 layout: default
 ---
 
-# Bloc de code
+# Ordre des Jedi — Registre des membres
 
-Exemple avec coloration syntaxique et révélation progressive :
+| Personnage | Rang | Spécialité | Statut |
+|---|---|---|---|
+| Obi-Wan Kenobi | Maître Jedi | Négociation, combat | ✅ Actif |
+| Anakin Skywalker | Chevalier | Pilotage, colère | ⚠️ Instable |
+| Yoda | Grand Maître | Tout | ✅ Actif |
+| Luke Skywalker | Padawan → Maître | Espoir | ✅ Actif |
+
+<!-- Demander si quelqu'un connaît la différence entre Padawan et Chevalier avant d'expliquer. -->
+
+---
+layout: default
+---
+
+# Déploiement vers la planète Naboo
+
+Séquence d'activation du bouclier en trois étapes :
 
 ```bash {1|2|3}
-# Étape 1 : initialisation
-./setup.sh --env production
+# Étape 1 : authentification Jedi
+./force-auth.sh --midichlorians 20000
 
-# Étape 2 : vérification
-curl -s http://localhost:8080/health | jq .
+# Étape 2 : déploiement sur Naboo
+kubectl apply -f deathstar-killer.yaml --namespace rebellion
+
+# Étape 3 : vérification de l'Étoile de la Mort
+curl -s http://deathstar.local/status | jq '.reactor.status'
 ```
 
-<!-- Démontrer en live si possible — les 3 étapes progressives. -->
+<!-- Démontrer en live si possible — "C'est un piège !" si ça plante. -->
 
 ---
 layout: two-cols
-title: Comparaison côte à côte
+title: Jedi vs Sith — Comparaison technique
 ---
 
-**Option A**
+**Côté Lumineux (Jedi)**
 
-- Avantage 1
-- Avantage 2
-- Avantage 3
-- Contrainte : rétention courte
+- Sabre laser bleu ou vert
+- Méditation quotidienne
+- Vœu de non-attachement
+- `force.use("télékinésie")`
+- Rétention courte (~800 ans avec Yoda)
 
 ::right::
 
-**Option B**
+**Côté Obscur (Sith)**
 
-- Avantage 1
-- Vue multi-sources
-- Historique long
-- Contrainte : complexité
+- Sabre laser rouge obligatoire
+- Colère comme carburant
+- Règle de deux : maître + apprenti
+- `force.use("éclair")`
+- Scalabilité illimitée (Empire)
 
-<!-- Message clé : Option A répond aux besoins locaux, Option B aux besoins transverses. -->
+<!-- Message clé : le Côté Lumineux répond aux besoins locaux, le Côté Obscur à la montée en charge. -->
 
 ---
 layout: section-blue
 ---
 
-# Partie 2
-## Titre de la deuxième section (navy)
+# Partie II
+## Pilule rouge ou pilule bleue ?
 
 ---
 layout: two-cols-header
 ---
 
-# En-tête partagé entre deux colonnes
+# Choisissez votre réalité
 
-Contexte ou description commune aux deux colonnes ci-dessous.
+Morpheus vous présente l'offre. Vous avez 10 secondes pour décider.
 
 ::left::
 
-**Colonne gauche**
+**Pilule Bleue** 🔵
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+L'histoire se termine. Vous vous réveillez dans votre lit et vous croyez ce que vous voulez croire.
 
-- Item 1
-- Item 2
+- Réunions en présentiel
+- PowerPoint 2003
+- Polices Comic Sans
 
 ::right::
 
-**Colonne droite**
+**Pilule Rouge** 🔴
 
-Sed do eiusmod tempor incididunt ut labore et dolore.
+Vous restez au Pays des Merveilles et je vous montre jusqu'où va le terrier du lapin.
 
-- Item A
-- Item B
+- Slidev + Docker
+- Dark mode
+- Laser pointer intégré
 
 ---
 layout: three-cols
-title: Vue en trois colonnes
+title: Architecture de la Matrice
 ---
 
-## Collecte
+## Agents
 
-- Source 1
-- Source 2
-- Source 3
-- Source 4
+- Agent Smith ×∞
+- Infiltration totale
+- Costume gris
+- `Ctrl+Alt+Del`
 
 ::center::
 
-## Traitement
+## Résistance
 
-- Étape 1
-- Étape 2
-- Étape 3
+- Néo (The One)
+- Morpheus
+- Trinity
+- Le vaisseau *Nebuchadnezzar*
 
 ::right::
 
-## Restitution
+## Machines
 
-- **Interface A**
-- Interface B
-- Interface C
-- Alertes
+- **Machines Sentinelles**
+- Alimentées par les humains
+- 99,9 % de disponibilité
+- Zion en option
 
 ---
 layout: section-grey
 ---
 
-# Partie 3
-## Titre de la troisième section (gris / ardoise)
+# Partie III
+## On ne marche pas simplement vers Mordor
 
 ---
 layout: fact
 ---
 
-# 99,9 %
+# 3 000 ans
 
-Disponibilité mesurée sur la période de référence
+Durée pendant laquelle l'Anneau Unique a attendu au fond de l'Anduin avant d'être trouvé par Déagol
 
 ---
 layout: statement
 ---
 
-# Une affirmation forte et mémorable.
+# On ne marche pas simplement dans une salle de réunion sans un thème Slidev correct.
 
-## Sous-titre ou note d'appui optionnel.
+## — Boromir, à la Communauté de l'Anneau (version IT)
 
 ---
 layout: quote
 ---
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+Tout ce que nous avons à décider, c'est ce que nous faisons du temps qui nous est imparti.
 
-<small>Attribution — Équipe ou source</small>
+<small>Gandalf le Gris — La Communauté de l'Anneau</small>
 
-<!-- Laisser cette phrase à l'écran quelques secondes. -->
+<!-- Laisser cette phrase à l'écran quelques secondes. Elle résume l'objectif de toute présentation. -->
 
 ---
 layout: center
 ---
 
-# Message central
+# **"Tu ne passeras pas !"**
 
-Utilisez ce layout pour un chiffre clé, une alerte, ou un point de rupture dans la présentation.
+Utilisez `layout: center` quand votre message mérite toute l'attention de la salle.  
+Gandalf l'a bien compris sur le pont de Khazad-dûm.
 
 ---
 layout: image-left
@@ -219,11 +228,11 @@ backgroundSize: cover
 
 # Image à gauche
 
-Placez un screenshot, un diagramme ou une photo à gauche (`image: /fichier.png`).
+Placez ici un screenshot Grafana, un diagramme d'architecture, ou une photo de l'équipe devant le Mordor.
 
-- Compatible avec des captures d'écran
-- Ou des diagrammes exportés en PNG
+- `image: /mon-fichier.png`
 - `backgroundSize: contain` pour ne pas recadrer
+- Compatible dark mode automatiquement
 
 ---
 layout: image-right
@@ -233,10 +242,9 @@ backgroundSize: cover
 
 # Image à droite
 
-Même principe avec `layout: image-right` — le contenu reste à gauche.
+*"Même les plus petits peuvent changer le cours du futur."*  — Galadriel
 
-- Utile pour les schémas de flux de données
-- Ou les captures d'interface annotées
+Utile pour un schéma de flux de données ou une capture d'interface annotée au Mithril.
 
 ---
 layout: full
@@ -244,19 +252,20 @@ layout: full
 
 <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--bull-bg);">
   <div style="text-align:center;font-family:Montserrat,sans-serif;">
-    <div style="font-size:1.2rem;color:#ff5539;font-weight:700;margin-bottom:0.5rem">layout: full</div>
-    <div style="font-size:0.9rem;opacity:0.5">Plein écran sans padding — pour dashboards, screenshots, démos live.</div>
+    <div style="font-size:3rem;margin-bottom:1rem">🧙</div>
+    <div style="font-size:1.2rem;color:#ff5539;font-weight:700;margin-bottom:0.5rem">layout: full — plein écran sans padding</div>
+    <div style="font-size:0.9rem;opacity:0.5">Idéal pour un dashboard Grafana, une démo live, ou une carte de la Terre du Milieu.</div>
   </div>
 </div>
 
 ---
 layout: closing
-presenter: Prénom Nom
-date: Mois Année
+presenter: Bull Delivery Team
+date: Loin, très loin · 2026
 ---
 
-# Questions ?
+# May the Force be with you.
 
-contact@exemple.fr
+formation@bull.net
 
-<!-- Rappeler les ressources disponibles. Ouvrir les questions. -->
+<!-- "C'est ainsi que la liberté meurt... sous des tonnerre d'applaudissements." — Padmé -->

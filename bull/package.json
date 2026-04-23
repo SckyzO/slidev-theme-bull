@@ -3,6 +3,12 @@
   "version": "0.1.0",
   "description": "Slidev theme — Bull SAS / Eviden corporate template",
   "keywords": ["slidev-theme"],
+  "license": "AGPL-3.0-only",
+  "author": {
+    "name": "Thomas Bourcey",
+    "email": "thomas.bourcey@bull.com",
+    "url": "https://github.com/SckyzO"
+  },
   "main": "",
   "files": ["layouts", "styles", "components", "global-bottom.vue"],
   "slidev": {

@@ -16,7 +16,7 @@ No Node.js required on your machine.
 ## Quick start
 
 ```bash
-make dev
+make
 ```
 
 Open [http://localhost:3031](http://localhost:3031) in your browser.
@@ -94,13 +94,15 @@ SLIDES_FILE=my-presentation.md make export
 ## Commands
 
 ```bash
-make dev        # Start dev server at http://localhost:3031
-make export     # Export PDF + PPTX to ./output/
-make build      # Build static SPA
-make update     # Update npm dependencies (regenerates package-lock.json)
-make stop       # Stop containers
-make clean      # Stop containers + delete node_modules volume
-make logs       # Stream container logs
+make              # Start presentation at http://localhost:3030
+make up-dark      # Force dark mode
+make up-light     # Force light mode
+make export       # Export PDF + PPTX to ./output/
+make build        # Build static SPA
+make update       # Update npm dependencies (regenerates package-lock.json)
+make down         # Stop containers
+make clean        # Stop containers + delete node_modules volume
+make logs         # Stream container logs
 ```
 
 ---
