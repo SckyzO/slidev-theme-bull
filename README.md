@@ -1,6 +1,6 @@
 # slidev-bull
 
-Thème Slidev pour les présentations corporate Bull / Eviden.  
+Thème Slidev pour les présentations corporate Bull.  
 Entièrement conteneurisé — **Docker est le seul prérequis**.
 
 ---

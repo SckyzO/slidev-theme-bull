@@ -1,6 +1,6 @@
 # slidev-bull
 
-Slidev theme for Bull / Eviden corporate presentations.  
+Slidev theme for Bull corporate presentations.  
 Fully containerized — **Docker is the only requirement**.
 
 ---
