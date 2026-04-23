@@ -17,6 +17,9 @@ up-dark: ## Lance en mode sombre forcé
 up-light: ## Lance en mode clair forcé
 	COLOR_SCHEMA=light docker compose up -d slidev
 
+training: ## Lance training_monitoring_fr.md (formation monitoring JUPITER)
+	SLIDES_FILE=training_monitoring_fr.md docker compose up -d slidev
+
 fun: ## Lance examples/fun.md (démo Star Wars / Matrix / LOTR)
 	SLIDES_FILE=examples/fun.md docker compose up -d slidev
 

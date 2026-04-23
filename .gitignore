@@ -6,3 +6,6 @@ output/
 *.log
 .DS_Store
 .env
+
+# Présentations client — ne pas pousser sur le repo public
+training_*.md
