@@ -5,7 +5,7 @@ services:
   # package-lock.json dans le workspace monté (= host).
   # Démarrages suivants : npm install est quasi instantané (rien changé).
   # → http://localhost:3030
-  dev:
+  slidev:
     build:
       context: .
       dockerfile: docker/Dockerfile
@@ -14,7 +14,7 @@ services:
       - "3030:3030"
     volumes:
       - .:/workspace
-      - node_modules_dev:/workspace/node_modules
+      - node_modules:/workspace/node_modules
     environment:
       CHOKIDAR_USEPOLLING: "true"
       SLIDES_FILE: ${SLIDES_FILE:-slides.md}
@@ -33,7 +33,7 @@ services:
     user: "${UID:-1000}:${GID:-1000}"
     volumes:
       - .:/workspace
-      - node_modules_dev:/workspace/node_modules
+      - node_modules:/workspace/node_modules
     command: npm update
     profiles:
       - update
@@ -60,5 +60,5 @@ services:
       - export
 
 volumes:
-  node_modules_dev:
+  node_modules:
   node_modules_export:
