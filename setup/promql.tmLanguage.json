@@ -1,7 +1,7 @@
 {
   "scopeName": "source.promql",
   "fileTypes": [
-    "source.promql"
+    ".promql"
   ],
   "patterns": [
     {
@@ -82,5 +82,8 @@
       "match": "#.*"
     }
   ],
-  "name": "PromQL"
+  "name": "promql",
+  "aliases": [
+    "PromQL"
+  ]
 }
