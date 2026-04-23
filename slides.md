@@ -32,3 +32,21 @@ layout: default
 # Première slide
 
 Commencez ici. Consultez `examples/layouts.md` pour la référence complète des layouts.
+
+---
+layout: default
+---
+
+# Charger un autre deck
+
+```bash
+make layouts   # référence complète des layouts
+make pro       # démo tech / observabilité
+make fun       # démo Star Wars / Matrix / LOTR
+```
+
+Ou avec un fichier custom :
+
+```bash
+SLIDES_FILE=mon-fichier.md make up
+```
