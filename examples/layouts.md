@@ -1,5 +1,5 @@
 ---
-theme: ./bull
+theme: ../bull
 title: Guide des layouts — Thème Bull
 class: text-left
 transition: slide-left | slide-right

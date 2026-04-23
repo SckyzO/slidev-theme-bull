@@ -1,5 +1,5 @@
 ---
-theme: ./bull
+theme: ../bull
 title: Observabilité & Architecture Cloud-Native
 class: text-left
 transition: slide-left | slide-right

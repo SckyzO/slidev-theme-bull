@@ -4,11 +4,12 @@ services:
   # Premier démarrage : npm install tourne dans le container et écrit
   # package-lock.json dans le workspace monté (= host).
   # Démarrages suivants : npm install est quasi instantané (rien changé).
-  # → http://localhost:3031
+  # → http://localhost:3030
   dev:
     build:
       context: .
-      dockerfile: Dockerfile
+      dockerfile: docker/Dockerfile
+    user: "${UID:-1000}:${GID:-1000}"
     ports:
       - "3030:3030"
     volumes:
@@ -24,12 +25,12 @@ services:
 
   # ─── UPDATE DEPS ────────────────────────────────────────────────
   # Met à jour @slidev/cli (ou tout) et régénère package-lock.json.
-  # Usage : docker compose run --rm update-deps
-  # Puis relancer dev pour prendre en compte la nouvelle version.
+  # Usage : make update
   update-deps:
     build:
       context: .
-      dockerfile: Dockerfile
+      dockerfile: docker/Dockerfile
+    user: "${UID:-1000}:${GID:-1000}"
     volumes:
       - .:/workspace
       - node_modules_dev:/workspace/node_modules
@@ -39,13 +40,14 @@ services:
 
   # ─── EXPORT ─────────────────────────────────────────────────────
   # Génère PDF + PPTX dans ./output/
-  # Usage : docker compose run --rm export
+  # Usage : make export
   # Avec un fichier custom :
-  #   SLIDES_FILE=training_monitoring_fr.md docker compose run --rm export
+  #   SLIDES_FILE=examples/pro.md make export
   export:
     build:
       context: .
-      dockerfile: Dockerfile.export
+      dockerfile: docker/Dockerfile.export
+    user: "${UID:-1000}:${GID:-1000}"
     volumes:
       - .:/workspace
       - node_modules_export:/workspace/node_modules

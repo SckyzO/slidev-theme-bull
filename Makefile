@@ -1,14 +1,14 @@
-.PHONY: up up-dark up-light build export update down clean logs help
+.PHONY: up up-dark up-light fun pro layouts build export update down clean logs help
 
 SLIDES_FILE ?= slides.md
 
 .DEFAULT_GOAL := up
 
-help: ## Affiche cette aide / Show this help
+help: ## Affiche cette aide
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
 		| awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}'
 
-up: ## Lance la présentation → http://localhost:3030
+up: ## Lance slides.md → http://localhost:3030
 	docker compose up -d dev
 
 up-dark: ## Lance en mode sombre forcé
@@ -16,6 +16,15 @@ up-dark: ## Lance en mode sombre forcé
 
 up-light: ## Lance en mode clair forcé
 	COLOR_SCHEMA=light docker compose up -d dev
+
+fun: ## Lance examples/fun.md (démo Star Wars / Matrix / LOTR)
+	SLIDES_FILE=examples/fun.md docker compose up -d dev
+
+pro: ## Lance examples/pro.md (démo tech / observabilité)
+	SLIDES_FILE=examples/pro.md docker compose up -d dev
+
+layouts: ## Lance examples/layouts.md (référence complète des layouts)
+	SLIDES_FILE=examples/layouts.md docker compose up -d dev
 
 build: ## Build la SPA statique dans ./dist
 	docker compose run --rm --no-deps dev sh -c "npm run build"
@@ -29,7 +38,7 @@ update: ## Met à jour les dépendances npm (régénère package-lock.json)
 down: ## Arrête les containers
 	docker compose down
 
-clean: ## Supprime les containers + volumes node_modules
+clean: ## Arrête les containers + supprime les volumes node_modules
 	docker compose down -v
 
 logs: ## Affiche les logs en temps réel
