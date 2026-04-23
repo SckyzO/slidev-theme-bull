@@ -78,6 +78,7 @@ html.dark .slidev-layout th {
 /* ─── Shared code ───────────────────────────────────────────────── */
 .slidev-layout pre {
   background: #1e1e2e !important;
+  color: #e2e8f0;
   border-left: 3px solid var(--bull-red);
   border-radius: 4px;
   font-size: 0.76rem;
@@ -131,10 +132,8 @@ html.dark .slidev-layout ol li::marker {
   opacity: 0.35;
 }
 
-/* ─── Mermaid diagrams in dark mode ─────────────────────────────── */
-html.dark .mermaid svg {
-  filter: invert(0.85) hue-rotate(180deg);
-}
+/* ─── Mermaid diagrams ───────────────────────────────────────────── */
+/* Pas de filtre invert — les diagrammes utilisent des couleurs Bull explicites */
 
 /* ─── Ensure no background bleed on full-bg layouts ────────────── */
 .slidev-slide,
