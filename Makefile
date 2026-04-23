@@ -1,4 +1,4 @@
-.PHONY: up up-dark up-light fun pro layouts build export update down clean logs help
+.PHONY: up up-dark up-light fun pro layouts ext build export update down clean logs help
 
 SLIDES_FILE ?= slides.md
 
@@ -17,8 +17,11 @@ up-dark: ## Lance en mode sombre forcé
 up-light: ## Lance en mode clair forcé
 	COLOR_SCHEMA=light docker compose up -d slidev
 
-training: ## Lance training_monitoring_fr.md (formation monitoring JUPITER)
+training: ## Lance training_monitoring_fr.md (formation monitoring JUPITER, fichier local gitignored)
 	SLIDES_FILE=training_monitoring_fr.md docker compose up -d slidev
+
+ext: ## Lance un fichier externe : EXT_FILE=/chemin/fichier.md make ext
+	EXT_FILE=$(EXT_FILE) SLIDES_FILE=ext.md docker compose up -d slidev
 
 fun: ## Lance examples/fun.md (démo Star Wars / Matrix / LOTR)
 	SLIDES_FILE=examples/fun.md docker compose up -d slidev

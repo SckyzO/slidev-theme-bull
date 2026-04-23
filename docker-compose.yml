@@ -15,9 +15,9 @@ services:
     volumes:
       - .:/workspace
       - node_modules:/workspace/node_modules
-      # EXT_DIR : monte un dossier externe en lecture seule sur /workspace/ext
-      # Usage depuis un autre dossier : EXT_DIR=$(pwd) SLIDES_FILE=ext/mon-fichier.md make up
-      - ${EXT_DIR:-.}:/workspace/ext:ro
+      # EXT_FILE : monte un fichier externe en lecture seule sur /workspace/ext.md
+      # Usage depuis un autre dossier : EXT_FILE=$(pwd)/mon-fichier.md SLIDES_FILE=ext.md make up
+      - ${EXT_FILE:-/dev/null}:/workspace/ext.md:ro
     environment:
       CHOKIDAR_USEPOLLING: "true"
       SLIDES_FILE: ${SLIDES_FILE:-slides.md}
