@@ -13,11 +13,11 @@ npx slidev export "$SLIDES" \
   --output "$OUTPUT/${BASENAME}.pdf" \
   --timeout 60000
 
-echo "━━━ Conversion PPTX via LibreOffice ━━━"
-libreoffice --headless \
-  --convert-to pptx:"Impress MS PowerPoint 2007 XML" \
-  "$OUTPUT/${BASENAME}.pdf" \
-  --outdir "$OUTPUT/"
+echo "━━━ Export PPTX : $SLIDES ━━━"
+npx slidev export "$SLIDES" \
+  --format pptx \
+  --output "$OUTPUT/${BASENAME}.pptx" \
+  --timeout 60000
 
 echo ""
 echo "✓  PDF  → $OUTPUT/${BASENAME}.pdf"

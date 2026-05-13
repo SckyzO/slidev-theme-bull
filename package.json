@@ -17,5 +17,8 @@
     "@slidev/cli": "latest",
     "@fontsource/montserrat": "^5.0.0",
     "@fontsource/roboto": "^5.0.0"
+  },
+  "devDependencies": {
+    "playwright-chromium": "latest"
   }
 }

@@ -1,4 +1,4 @@
-.PHONY: up up-dark up-light fun pro layouts ext build export update down clean logs help
+.PHONY: up up-dark up-light fun pro layouts rackscope ext build export update down clean logs help
 
 SLIDES_FILE ?= slides.md
 
@@ -32,11 +32,14 @@ pro: ## Lance examples/pro.md (démo tech / observabilité)
 layouts: ## Lance examples/layouts.md (référence complète des layouts)
 	SLIDES_FILE=examples/layouts.md docker compose up -d slidev
 
+rackscope: ## Lance rackscope.md (présentation Rackscope)
+	SLIDES_FILE=rackscope.md docker compose up -d slidev
+
 build: ## Build la SPA statique dans ./dist
 	docker compose run --rm --no-deps slidev sh -c "npm run build"
 
-export: ## Exporte PDF + PPTX dans ./output/
-	SLIDES_FILE=$(SLIDES_FILE) docker compose --profile export run --rm export
+export: ## Exporte PDF + PPTX dans ./output/  [EXT_FILE=/chemin/fichier.md make export]
+	EXT_FILE=$(EXT_FILE) SLIDES_FILE=$(if $(EXT_FILE),ext.md,$(SLIDES_FILE)) docker compose --profile export run --rm --build export
 
 update: ## Met à jour les dépendances npm (régénère package-lock.json)
 	docker compose --profile update run --rm update-deps

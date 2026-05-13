@@ -55,6 +55,7 @@ services:
       - .:/workspace
       - node_modules_export:/workspace/node_modules
       - ./output:/workspace/output
+      - ${EXT_FILE:-/dev/null}:/workspace/ext.md:ro
     environment:
       SLIDES_FILE: ${SLIDES_FILE:-slides.md}
     command: >
